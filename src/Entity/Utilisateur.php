@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UtilisateurRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -69,6 +71,38 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[Assert\Length(max: 180, maxMessage: 'L\'email doit faire au maximum {{ limit }} caractères.')]
     #[Assert\Email(message: 'L\'email n\'est pas valide.')]
     private ?string $email = null;
+
+    /**
+     * @var Collection<int, Exemplaire>
+     */
+    #[ORM\OneToMany(targetEntity: Exemplaire::class, mappedBy: 'proprietaire', orphanRemoval: true)]
+    private Collection $exemplaires;
+
+    /**
+     * @var Collection<int, Pret>
+     */
+    #[ORM\OneToMany(targetEntity: Pret::class, mappedBy: 'emprunteur')]
+    private Collection $emprunts;
+
+    /**
+     * @var Collection<int, Amitie>
+     */
+    #[ORM\OneToMany(targetEntity: Amitie::class, mappedBy: 'demandeur', orphanRemoval: true)]
+    private Collection $demandesEnvoyees;
+
+    /**
+     * @var Collection<int, Amitie>
+     */
+    #[ORM\OneToMany(targetEntity: Amitie::class, mappedBy: 'destinataire', orphanRemoval: true)]
+    private Collection $demandesRecues;
+
+    public function __construct()
+    {
+        $this->exemplaires = new ArrayCollection();
+        $this->emprunts = new ArrayCollection();
+        $this->demandesEnvoyees = new ArrayCollection();
+        $this->demandesRecues = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -183,6 +217,126 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     public function setEmail(string $email): static
     {
         $this->email = $email;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Exemplaire>
+     */
+    public function getExemplaires(): Collection
+    {
+        return $this->exemplaires;
+    }
+
+    public function addExemplaire(Exemplaire $exemplaire): static
+    {
+        if (!$this->exemplaires->contains($exemplaire)) {
+            $this->exemplaires->add($exemplaire);
+            $exemplaire->setProprietaire($this);
+        }
+
+        return $this;
+    }
+
+    public function removeExemplaire(Exemplaire $exemplaire): static
+    {
+        if ($this->exemplaires->removeElement($exemplaire)) {
+            // set the owning side to null (unless already changed)
+            if ($exemplaire->getProprietaire() === $this) {
+                $exemplaire->setProprietaire(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Pret>
+     */
+    public function getEmprunts(): Collection
+    {
+        return $this->emprunts;
+    }
+
+    public function addEmprunt(Pret $emprunt): static
+    {
+        if (!$this->emprunts->contains($emprunt)) {
+            $this->emprunts->add($emprunt);
+            $emprunt->setEmprunteur($this);
+        }
+
+        return $this;
+    }
+
+    public function removeEmprunt(Pret $emprunt): static
+    {
+        if ($this->emprunts->removeElement($emprunt)) {
+            // set the owning side to null (unless already changed)
+            if ($emprunt->getEmprunteur() === $this) {
+                $emprunt->setEmprunteur(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Amitie>
+     */
+    public function getDemandesEnvoyees(): Collection
+    {
+        return $this->demandesEnvoyees;
+    }
+
+    public function addDemandeEnvoyee(Amitie $demandeEnvoyee): static
+    {
+        if (!$this->demandesEnvoyees->contains($demandeEnvoyee)) {
+            $this->demandesEnvoyees->add($demandeEnvoyee);
+            $demandeEnvoyee->setDemandeur($this);
+        }
+
+        return $this;
+    }
+
+    public function removeDemandeEnvoyee(Amitie $demandeEnvoyee): static
+    {
+        if ($this->demandesEnvoyees->removeElement($demandeEnvoyee)) {
+            // set the owning side to null (unless already changed)
+            if ($demandeEnvoyee->getDemandeur() === $this) {
+                $demandeEnvoyee->setDemandeur(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Amitie>
+     */
+    public function getDemandesRecues(): Collection
+    {
+        return $this->demandesRecues;
+    }
+
+    public function addDemandeRecue(Amitie $demandeRecue): static
+    {
+        if (!$this->demandesRecues->contains($demandeRecue)) {
+            $this->demandesRecues->add($demandeRecue);
+            $demandeRecue->setDestinataire($this);
+        }
+
+        return $this;
+    }
+
+    public function removeDemandeRecue(Amitie $demandeRecue): static
+    {
+        if ($this->demandesRecues->removeElement($demandeRecue)) {
+            // set the owning side to null (unless already changed)
+            if ($demandeRecue->getDestinataire() === $this) {
+                $demandeRecue->setDestinataire(null);
+            }
+        }
 
         return $this;
     }
