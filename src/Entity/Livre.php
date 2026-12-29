@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -28,7 +29,7 @@ abstract class Livre
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     #[Assert\NotNull(message: 'La date de parution est obligatoire.')]
-    private ?\DateTimeImmutable $dateParution = null;
+    private ?DateTimeImmutable $dateParution = null;
 
     #[ORM\Column(length: 17)]
     #[Assert\NotBlank(message: 'L\'ISBN est obligatoire.')]
@@ -84,12 +85,12 @@ abstract class Livre
         return $this;
     }
 
-    public function getDateParution(): ?\DateTimeImmutable
+    public function getDateParution(): ?DateTimeImmutable
     {
         return $this->dateParution;
     }
 
-    public function setDateParution(\DateTimeImmutable $dateParution): static
+    public function setDateParution(DateTimeImmutable $dateParution): static
     {
         $this->dateParution = $dateParution;
 
