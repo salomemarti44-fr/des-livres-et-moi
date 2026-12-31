@@ -1,3 +1,185 @@
+@font-face {
+    font-family: 'Ubuntu';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/ubuntu-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Ubuntu';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../fonts/ubuntu-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Ubuntu';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/ubuntu-latin-700-normal.woff2') format('woff2');
+}
+
+:root {
+    /* Base - fonds, surfaces et textes */
+    --couleur-fond: #F5F0E6;
+    --couleur-cartes-fenetres: #FBF8F1;
+    --couleur-secondaire: #E8DFCF;
+    --couleur-bordure: #D5C5AD;
+    --couleur-texte-sur-fond-clair: #49372B;
+    --couleur-texte: #30251F;
+    --couleur-texte-secondaire: #75685C;
+
+    /* Marque - identité du site */
+    --couleur-primaire: #294638;
+    --couleur-survol: #526B4F;
+    --couleur-fond-leger: #DCE5D5;
+    --couleur-accent-texte: #80502E;
+    --couleur-vert-sauge: #87977A;
+    --couleur-cuivre-vieilli: #AD7548;
+    --couleur-terracotta: #B66C4F;
+
+    /* Texte discret et icônes */
+    --couleur-texte-discret: #6E6257;
+    --couleur-icone-inactive: #B8AEA1;
+
+    /* Bouton principal pressé */
+    --couleur-bouton-presse: #1D3429;
+
+    /* États : texte et fond */
+    --couleur-succes-texte: #456747;
+    --couleur-succes-fond: #E2EBDD;
+    --couleur-erreur-texte: #A04439;
+    --couleur-erreur-fond: #F3E2DC;
+    --couleur-avertissement-texte: #8B5B20;
+    --couleur-avertissement-fond: #F4EBD8;
+    --couleur-info-texte: #42677D;
+    --couleur-info-fond: #E3EBEF;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: skyblue;
+    margin: 0;
+    font-family: 'Ubuntu', system-ui, sans-serif;
+    background: var(--couleur-fond);
+    color: var(--couleur-texte);
+}
+
+img {
+    max-width: 100%;
+}
+
+main {
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.grille-livres {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+    .grille-livres {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.carte-livre {
+    display: flex;
+    flex-direction: column;
+    gap:0.5rem;
+    padding: 0.75rem;
+    background: var(--couleur-cartes-fenetres);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 0.5rem;
+}
+
+.carte-livre__couverture {
+    width: 100%;
+    aspect-ratio: 2.30 / 3;
+    object-fit: cover;
+    border-radius: 0.25rem;
+    background: var(--couleur-secondaire);
+}
+
+.carte-livre__titre {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.carte-livre__auteur {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--couleur-texte-secondaire);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--couleur-accent-texte);
+    outline-offset: 2px;
+}
+
+.entete {
+    background: var(--couleur-fond);
+    border-bottom: 3px solid var(--couleur-cuivre-vieilli);
+}
+
+.entete__contenu {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.entete__titre {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--couleur-primaire);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.entete__nav {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.375rem;
+    margin-left: auto;
+}
+
+.grille-livres__vide {
+    grid-column: 1 / -1;
+}
+
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1.5px solid var(--couleur-primaire);
+    border-radius: 0.5rem;
+    font: 500 1rem 'Ubuntu', system-ui, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bouton--contour {
+    background:transparent;
+    color: var(--couleur-primaire);
+}
+
+.bouton--contour:hover {
+    background: var(--couleur-fond-leger);
 }
