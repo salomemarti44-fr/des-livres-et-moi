@@ -14,8 +14,9 @@ use Faker\Factory;
 class ExemplaireFixtures extends Fixture implements DependentFixtureInterface
 {
     public const EXEMPLAIRE = 'exemplaire_';
-    private const MIN_EXEMPLAIRES = 2;
+    private const MIN_EXEMPLAIRES = 0;
     private const MAX_EXEMPLAIRES = 5;
+    private const NB_EXEMPLAIRES_SALOME = 9;
 
 
     /**
@@ -37,8 +38,10 @@ class ExemplaireFixtures extends Fixture implements DependentFixtureInterface
 
         $compteur = 1;
 
-        foreach ($proprietaires as $proprietaire) {
-            $nombre = $faker->numberBetween(self::MIN_EXEMPLAIRES, self::MAX_EXEMPLAIRES);
+        foreach ($proprietaires as $indice => $proprietaire) {
+            $nombre = $indice === 0
+                ? self::NB_EXEMPLAIRES_SALOME
+                : $faker->numberBetween(self::MIN_EXEMPLAIRES, self::MAX_EXEMPLAIRES);
 
             // randomElements sans doublon : un utilisateur n'a pas deux fois le même livre
             $livres = $faker->randomElements(LivresData::LIVRES, $nombre);
