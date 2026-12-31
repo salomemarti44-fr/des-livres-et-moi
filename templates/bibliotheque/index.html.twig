@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ma Bibliothèque{% endblock %}
+
+{% block body %}
+
+    <section>
+        <h2>Mes livres</h2>
+
+        <div class="grille-livres">
+            {% for exemplaire in exemplaires %}
+
+                <article class="carte-livre">
+                    {% if exemplaire.couverture %}
+                        <img class="carte-livre__couverture"
+                             src="{{ exemplaire.couverture }}"
+                             alt="Couverture de {{ exemplaire.titre }}">
+                    {% else %}
+                        <div class="carte-livre__couverture" aria-hidden="true"></div>
+                    {% endif %}
+
+                    <h3 class="carte-livre__titre">{{ exemplaire.titre }}</h3>
+                    <p class="carte-livre__auteur">{{ exemplaire.auteur }}</p>
+
+                </article>
+            {% else %}
+                <p class="grille-livres__vide">Vous n'avez pas encore de livre.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
